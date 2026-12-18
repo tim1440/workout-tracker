@@ -1,0 +1,183 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="WorkoutTracker.App"
+             RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <!-- Change the fonts and colours of the whole app here -->
+    <FontFamily x:Key="Heading">avares://WorkoutTracker/Assets#Cinzel</FontFamily>
+    <FontFamily x:Key="Body">avares://WorkoutTracker/Assets#EB Garamond</FontFamily>
+    <SolidColorBrush x:Key="Night" Color="#0a1429" />
+    <SolidColorBrush x:Key="Ink" Color="#ece6d6" />
+    <SolidColorBrush x:Key="Mute" Color="#9db0cf" />
+    <SolidColorBrush x:Key="Line" Color="#263a61" />
+    <SolidColorBrush x:Key="Card" Color="#13213f" />
+    <SolidColorBrush x:Key="Rest" Color="#1d2e50" />
+    <SolidColorBrush x:Key="Gold" Color="#d6b25e" />
+    <SolidColorBrush x:Key="Sea" Color="#8ecbea" />
+    <LinearGradientBrush x:Key="Stripes" StartPoint="0,0" EndPoint="5,5" SpreadMethod="Repeat">
+      <GradientStop Offset="0" Color="#1d2e50" />
+      <GradientStop Offset="0.5" Color="#1d2e50" />
+      <GradientStop Offset="0.5" Color="#0d1830" />
+      <GradientStop Offset="1" Color="#0d1830" />
+    </LinearGradientBrush>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+
+    <Style Selector="Window">
+      <Setter Property="Background" Value="{StaticResource Night}" />
+      <Setter Property="Foreground" Value="{StaticResource Ink}" />
+      <Setter Property="FontFamily" Value="{StaticResource Body}" />
+      <Setter Property="FontSize" Value="17" />
+    </Style>
+
+    <!-- Text -->
+    <Style Selector="TextBlock.title">
+      <Setter Property="FontFamily" Value="{StaticResource Heading}" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="FontSize" Value="44" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.year">
+      <Setter Property="FontFamily" Value="{StaticResource Heading}" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="FontSize" Value="28" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.headline">
+      <Setter Property="FontFamily" Value="{StaticResource Heading}" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="FontSize" Value="92" />
+      <Setter Property="LineHeight" Value="96" />
+      <Setter Property="Foreground" Value="{StaticResource Gold}" />
+    </Style>
+    <Style Selector="TextBlock.stat">
+      <Setter Property="FontFamily" Value="{StaticResource Heading}" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="FontSize" Value="34" />
+    </Style>
+    <Style Selector="TextBlock.month">
+      <Setter Property="FontFamily" Value="{StaticResource Heading}" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="FontSize" Value="20" />
+    </Style>
+    <Style Selector="TextBlock.rate">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{StaticResource Sea}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.weekday">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="Foreground" Value="{StaticResource Mute}" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Foreground" Value="{StaticResource Mute}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!-- Boxes -->
+    <Style Selector="Border.header">
+      <Setter Property="Margin" Value="12,0" />
+      <Setter Property="Padding" Value="0,0,0,18" />
+      <Setter Property="BorderBrush" Value="{StaticResource Gold}" />
+      <Setter Property="BorderThickness" Value="0,0,0,2" />
+    </Style>
+    <Style Selector="Border.card">
+      <Setter Property="Margin" Value="6" />
+      <Setter Property="Padding" Value="16,10,16,14" />
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="Background" Value="{StaticResource Card}" />
+    </Style>
+    <Style Selector="Border.footer">
+      <Setter Property="Margin" Value="12,0" />
+      <Setter Property="Padding" Value="0,20,0,0" />
+      <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+      <Setter Property="BorderThickness" Value="0,1,0,0" />
+    </Style>
+    <Style Selector="ProgressBar">
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="Height" Value="8" />
+      <Setter Property="Margin" Value="0,10,0,0" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Background" Value="{StaticResource Rest}" />
+      <Setter Property="Foreground" Value="{StaticResource Sea}" />
+    </Style>
+    <Style Selector="Border.swatch">
+      <Setter Property="Width" Value="14" />
+      <Setter Property="Height" Value="14" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Margin" Value="0,0,6,0" />
+    </Style>
+    <Style Selector="Border.swatch.done"><Setter Property="Background" Value="{StaticResource Gold}" /></Style>
+    <Style Selector="Border.swatch.weekend"><Setter Property="Background" Value="{StaticResource Stripes}" /></Style>
+    <Style Selector="Border.swatch.today">
+      <Setter Property="BorderBrush" Value="{StaticResource Sea}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+
+    <!-- Buttons -->
+    <Style Selector="Button.pill">
+      <Setter Property="MinHeight" Value="42" />
+      <Setter Property="MinWidth" Value="42" />
+      <Setter Property="Padding" Value="15,0" />
+      <Setter Property="CornerRadius" Value="21" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{StaticResource Ink}" />
+      <Setter Property="BorderBrush" Value="{StaticResource Ink}" />
+      <Setter Property="BorderThickness" Value="1.5" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.pill:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource Ink}" />
+      <Setter Property="Foreground" Value="{StaticResource Night}" />
+      <Setter Property="BorderBrush" Value="{StaticResource Ink}" />
+    </Style>
+    <Style Selector="Button.pill:disabled /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{StaticResource Mute}" />
+      <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+    </Style>
+
+    <!-- Days: later styles win, so done and today come after weekend -->
+    <Style Selector="Button.day">
+      <Setter Property="Height" Value="37" />
+      <Setter Property="Margin" Value="2" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.day /template/ ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource Card}" />
+      <Setter Property="Foreground" Value="{StaticResource Ink}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.day.weekend /template/ ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource Stripes}" />
+      <Setter Property="Foreground" Value="{StaticResource Mute}" />
+    </Style>
+    <Style Selector="Button.day.done">
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.day.done /template/ ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource Gold}" />
+      <Setter Property="Foreground" Value="{StaticResource Night}" />
+    </Style>
+    <Style Selector="Button.day.today /template/ ContentPresenter">
+      <Setter Property="BorderBrush" Value="{StaticResource Sea}" />
+    </Style>
+    <Style Selector="Button.day:pointerover /template/ ContentPresenter">
+      <Setter Property="BorderBrush" Value="{StaticResource Sea}" />
+    </Style>
+    <Style Selector="Button.day:disabled">
+      <Setter Property="Opacity" Value="0.35" />
+    </Style>
+  </Application.Styles>
+</Application>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="#0a1429" stroke="#263a61" stroke-width="4"/>
+  <!-- stars -->
+  <g fill="#8ecbea"><circle cx="58" cy="62" r="4"/><circle cx="196" cy="52" r="3"/><circle cx="206" cy="194" r="4"/><circle cx="84" cy="208" r="3"/></g>
+  <!-- compass star -->
+  <path d="M128 28 L141 115 L228 128 L141 141 L128 228 L115 141 L28 128 L115 115 Z" fill="#1d2e50" stroke="#8ecbea" stroke-width="3" stroke-linejoin="round"/>
+  <!-- dumbbell -->
+  <g fill="#d6b25e" transform="rotate(-35 128 128)">
+    <rect x="76" y="119" width="104" height="18"/>
+    <rect x="62" y="84" width="24" height="88" rx="8"/><rect x="170" y="84" width="24" height="88" rx="8"/>
+    <rect x="42" y="100" width="16" height="56" rx="6"/><rect x="198" y="100" width="16" height="56" rx="6"/>
+  </g>
+</svg>
